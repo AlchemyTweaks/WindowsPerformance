@@ -1,0 +1,43 @@
+Configuration snapshot taken before the capture
+===============================================
+preset: Latency
+machine: TEST-RIG   uptime: 15.9 min
+WHAT CHANGED THIS RUN (-TestVariable): cell_C1_fso_off
+display: 1920 x 1080 @ 144 Hz   (AMD Radeon RX 5700 XT, driver 32.0.21045.29003)
+
+REGISTRY VALUES UNDER TEST (read back from the booted system, before capture 1):
+  SchedulerAssistThreadFlagOverride  SYSTEM\CurrentControlSet\Control\Session Manager\kernel ABSENT (default)
+  DistributeTimers                   SYSTEM\CurrentControlSet\Control\Session Manager\kernel ABSENT (default)
+  GlobalTimerResolutionRequests      SYSTEM\CurrentControlSet\Control\Session Manager\kernel ABSENT (default)
+  Win32PrioritySeparation            SYSTEM\CurrentControlSet\Control\PriorityControl     2   (type DWord)
+  SystemResponsiveness               SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile 20   (type DWord)
+  NetworkThrottlingIndex             SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile 10   (type DWord)
+  HwSchMode                          SYSTEM\CurrentControlSet\Control\GraphicsDrivers     ABSENT (default)
+  TdrDelay                           SYSTEM\CurrentControlSet\Control\GraphicsDrivers     ABSENT (default)
+  A value shown as ABSENT is the Windows default - that IS a valid arm of an A/B, record it as such.
+
+TIMER RESOLUTION (read with NtQueryTimerResolution; this tool never changes it):
+  in effect at snapshot : 0.5000 ms in effect   (this system allows 0.5000 .. 15.6250 ms)
+  NOTE: since Windows 10 2004 the EFFECTIVE resolution is per-process and changes as processes are
+        scheduled. This is what the tool's own process sees now; the trace shows what the game got.
+  bcdedit useplatformclock     not set (default)
+  bcdedit useplatformtick      not set (default)
+  bcdedit disabledynamictick   not set (default)
+  bcdedit tscsyncpolicy        not set (default)
+  bcdedit boot entry         BENCHMARKS
+  HPET device (ACPI\PNP0103) OK   (present/enabled in ACPI - NOT 'used as the clock source')
+  hypervisor present         True   VBS status 2   (0 off, 1 enabled, 2 running)
+  NOTE: a hypervisor is present (VBS / Hyper-V): the clock interrupt and QPC are hypervisor-delivered. Bare-metal
+        expectations for useplatformclock / HPET do not apply; an HPET arm compares two hypervisor configurations.
+  QueryPerformanceFrequency  10,000,000 Hz   (constant per boot; does not reveal the clock source)
+  sleep states available : The following sleep states are not available on this system: |     Standby (S1) | 	The system firmware does not support this standby state. | 	The current power policy has disabled this standby state.
+
+INTERRUPT STEERING (subgroup 48672f38-7a9a-4bb2-8bf8-3d85be19de4e, setting 2bfc24f9-5ea2-4801-8213-3dbae01aa39d):
+  Not exposed by the active power scheme (this setting is HIDDEN by default).
+  To see/change it:  powercfg -attributes 48672f38-7a9a-4bb2-8bf8-3d85be19de4e 2bfc24f9-5ea2-4801-8213-3dbae01aa39d -ATTRIB_HIDE
+  Modes: 0 Default | 1 Any processor | 2 Any unparked (delayed) | 3 Any unparked | 4 Lock routing | 5 CPU0 | 6 CPU1
+
+DEVICE INTERRUPT AFFINITY POLICY (devices that override the default):
+  (none - every device uses the default interrupt policy)
+  NOTE: AssignmentSetOverride is applied when the device starts. If you just edited it, restart the
+        device or reboot BEFORE capturing, otherwise you will measure the OLD placement.

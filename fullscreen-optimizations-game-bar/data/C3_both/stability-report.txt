@@ -1,0 +1,65 @@
+================ TRUST VERDICT: TRUST WITH CAVEATS ================
+  environment(Preflight) = n/a | data sufficiency = ok | trace-health = VALID | stability = BORDERLINE
+  latency noise floor: 2 x run-to-run standard deviation = 0.02 ms (0.3% of the median) over n=5 usable runs. WITHIN-SESSION, so an optimistic LOWER BOUND: between-session noise (reboot, thermal state, driver reload) is larger and is NOT measured here - treat a delta below this as unresolved.
+  what changed this run: cell_C3_both
+  PRIMARY metric = DisplayLatency (locked). DIAGNOSTIC only: frame time, GPULatency, MsFlipDelay.
+========================================================
+
+ETW-GameTrace stability report - preset=Latency
+Power plan during capture: [custom power plan]
+Stability is judged on FRAME TIME (every frame; the dense, honest smoothness signal), using robust
+median-based statistics. Latency (DisplayLatency) is reported separately as the headline number.
+HONESTY: 'INSUFFICIENT DATA' (too few frames to judge) is NOT the same as 'UNSTABLE'.
+PROBE EFFECT: absolute numbers run a bit high under the concurrent verbose ETW trace - valid for A/B on the
+same config, not as an absolute figure. NOTHING here is a photon measurement - every endpoint is a software/OS event; see metric-dictionary.json.
+Stability thresholds in use: shipped generic convention.
+  frame-time rCoV: borderline > 0.1, unstable > 0.18  |  tail P99/P50: borderline > 1.25, unstable > 1.6
+  outlier rate: borderline > 0.3%, unstable > 1%  |  |drift|: borderline > 5%, unstable > 10%  |  dropped frames: borderline > 0.5%, unstable > 1%
+  (only rCoV and tail can be calibrated; the other three are fixed shipped constants.)
+ABSOLUTE COMPANION to the two ratio bands (display 144 Hz, refresh interval 6.94 ms):
+  tail P99/P50 and outlier rate only count as BORDERLINE if the run's tail is also wider than
+  1.74 ms in absolute terms (P99 - P50 > 0.25 x refresh); 6.94 ms (a whole refresh) is UNSTABLE on its own.
+  Reason: a pure ratio is frame-rate dependent. At a 3.5 ms median (285 fps) a tail ratio of 1.25 is
+  a 0.9 ms excursion that cannot cost a refresh; at 16.7 ms (60 fps) the same ratio is 4.2 ms and is a
+  visible hitch. Measured against 20 real 285 fps runs the ratio bands alone flagged 20 of 20.
+  Run -BaselineNoise on a folder holding >=3 trusted baseline sessions to replace these with YOUR machine's own bands.
+Sufficiency gate: a run must have >=1000 frames AND >=30s to get a stable/unstable verdict.
+Captures with data: 5 of 5   (sufficient for a verdict: 5)
+
+FRAME-TIME STABILITY (ms; rCoV=MADN/median, tail=P99/P50, tail-ms=P99-P50, outlier%=frames> median+5.2*MAD, drift=last-third vs first-third):
+run         frames   sec  median   rCoV    tail  tail-ms outlier%  drift%  verdict
+capture1     18247    60    2.73  0.214    1.99    2.697     16.4     0.3  BORDERLINE
+capture2     18279    60    2.73  0.211    1.96    2.626    17.48    -0.7  BORDERLINE
+capture3     18253    60    2.72  0.206    1.97    2.639    18.28    -0.5  BORDERLINE
+capture4     18296    60    2.72  0.209    1.97    2.639    17.81    -0.1  BORDERLINE
+capture5     18328    60    2.72  0.208    1.97    2.627    17.93     0.6  BORDERLINE
+
+PRIMARY ENDPOINT: DisplayLatency (PRE-REGISTERED - a constant, never chosen from the data).
+  span: frame start (CPU work begins) -> the frame reaches the display path. See metric-dictionary.json.
+READ THIS BEFORE QUOTING A LATENCY NUMBER:
+  DisplayLatency is dominated by frame time on high-frame-rate workloads (r = 0.98 measured on this
+  machine's corpus). A DisplayLatency difference is therefore mostly a FRAME-RATE difference unless the
+  excess column moves with it. 'excess' = DisplayLatency - FrameTime is the frame-rate-INDEPENDENT part
+  and is what a latency tweak is actually supposed to change. Always read the three together.
+A percentile is only printed when there are enough samples for it to BE a percentile: p95 needs n>=40, p99 needs n>=120.
+run          lat-med  lat-p95  lat-p99   ft-med   excess   lat-n  present-mode            drop%  validity
+capture1        4.87     8.04     8.47     2.73    2.321   18247  Hardware: Independent Flip      0  VALID
+capture2        4.86     8.05     8.36     2.73     2.31   18279  Hardware: Independent Flip      0  VALID
+capture3        4.85     8.05     8.37     2.72    2.308   18253  Hardware: Independent Flip      0  VALID
+capture4        4.86     8.02     8.35     2.72     2.31   18296  Hardware: Independent Flip      0  VALID
+capture5        4.85     8.02     8.35     2.72    2.303   18328  Hardware: Independent Flip      0  VALID
+
+SECONDARY endpoint (input -> display): NOT APPLICABLE - static-scene protocol was DECLARED for
+  this session, so no input was made and none was expected. This is not missing data and it is
+  not a defect: it is the design. This session measures frame pacing and render-to-display only.
+  A tweak whose effect is on INPUT HANDLING cannot be observed under this protocol at all -
+  state that limitation rather than concluding the tweak did nothing.
+
+Across runs (>=3 good): frame-time median spread = 0.4%  (stable)
+OVERALL: BORDERLINE   |   re-capture recommended: YES
+
+WHY / WHERE TO FIX:
+  - Ordinary frames varied more than the generic band expects, but the spread is under a quarter of a refresh interval in absolute terms - broad for this frame rate, not something that can be felt. Noted, not a fault.
+  - The slowest ~1% of frames were well above the median as a RATIO, but every one of them still landed inside ONE refresh interval of this display: no frame missed a refresh, so nothing could be seen. Noted because the tail is wider than a quarter refresh.
+  - Many frames crossed the MAD-based outlier line (a very tight median puts that line only a millisecond or two up), but the whole tail stays inside one refresh interval. That is the shape of a game rendering far faster than the display, not discrete stalls.
+  - Top DPC/ISR modules (likely spike sources): dxgkrnl.sys (95%), storport.sys (2.1%), HDAudBus.sys (2.1%), ntoskrnl.exe (0.3%).

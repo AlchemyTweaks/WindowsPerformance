@@ -1,0 +1,47 @@
+ETW-GameTrace latency summary (PresentMon) - preset=Latency
+Units = milliseconds. Lower is better.
+==== capture1  (app: cs2.exe, PID 9024, 18472 presented frames after cleaning) ====
+     cleaning applied: dominant app + dominant swapchain, warm-up and tail trimmed (timestamps in ms), first 2 rows dropped. Same sample as stability-report.txt.
+  DisplayLatency           med    3.78 | avg     4.3 | p95    7.22 | p99    7.54 | max    9.46  ms   (n=18472)
+  FrameTime                med    2.62 | avg    3.03 | p95    5.26 | p99    5.58 | max    7.41  ms   (n=18472)
+  GPULatency               med    0.04 | avg    0.31 | p95    1.28 | p99     1.6 | max    2.76  ms   (n=18472)
+  AllInputToPhotonLatency  no samples (no keyboard/mouse INPUT during this capture)
+  ClickToPhotonLatency     no samples (no mouse CLICKS during this capture)
+  InstrumentedLatency      NA  (no Reflex/PCL/XeLL markers in this title)
+  AnimationError           med    0.22 | avg    0.15 | p95    3.06 | p99    4.14 | max    9.46  ms   (n=18002)
+==== capture2  (app: cs2.exe, PID 9024, 18540 presented frames after cleaning) ====
+     cleaning applied: dominant app + dominant swapchain, warm-up and tail trimmed (timestamps in ms), first 2 rows dropped. Same sample as stability-report.txt.
+  DisplayLatency           med    3.77 | avg    4.28 | p95    7.22 | p99     7.5 | max    8.72  ms   (n=18540)
+  FrameTime                med    2.62 | avg    3.02 | p95    5.27 | p99    5.52 | max    6.41  ms   (n=18540)
+  GPULatency               med    0.04 | avg    0.31 | p95    1.27 | p99    1.58 | max    2.06  ms   (n=18540)
+  AllInputToPhotonLatency  no samples (no keyboard/mouse INPUT during this capture)
+  ClickToPhotonLatency     no samples (no mouse CLICKS during this capture)
+  InstrumentedLatency      NA  (no Reflex/PCL/XeLL markers in this title)
+  AnimationError           med    0.22 | avg    0.16 | p95    3.06 | p99     4.3 | max   10.15  ms   (n=18023)
+==== capture3  (app: cs2.exe, PID 9024, 18533 presented frames after cleaning) ====
+     cleaning applied: dominant app + dominant swapchain, warm-up and tail trimmed (timestamps in ms), first 2 rows dropped. Same sample as stability-report.txt.
+  DisplayLatency           med    3.78 | avg    4.29 | p95    7.24 | p99    7.48 | max    8.39  ms   (n=18533)
+  FrameTime                med    2.62 | avg    3.02 | p95    5.27 | p99    5.52 | max    6.34  ms   (n=18533)
+  GPULatency               med    0.04 | avg     0.3 | p95    1.28 | p99    1.58 | max    2.57  ms   (n=18533)
+  AllInputToPhotonLatency  no samples (no keyboard/mouse INPUT during this capture)
+  ClickToPhotonLatency     no samples (no mouse CLICKS during this capture)
+  InstrumentedLatency      NA  (no Reflex/PCL/XeLL markers in this title)
+  AnimationError           med    0.22 | avg    0.16 | p95    3.05 | p99    4.02 | max     9.3  ms   (n=18053)
+==== capture4  (app: cs2.exe, PID 9024, 18580 presented frames after cleaning) ====
+     cleaning applied: dominant app + dominant swapchain, warm-up and tail trimmed (timestamps in ms), first 2 rows dropped. Same sample as stability-report.txt.
+  DisplayLatency           med    3.77 | avg    4.28 | p95    7.22 | p99     7.5 | max     8.1  ms   (n=18580)
+  FrameTime                med    2.61 | avg    3.01 | p95    5.27 | p99    5.52 | max     6.2  ms   (n=18580)
+  GPULatency               med    0.04 | avg     0.3 | p95    1.26 | p99    1.59 | max    3.65  ms   (n=18580)
+  AllInputToPhotonLatency  no samples (no keyboard/mouse INPUT during this capture)
+  ClickToPhotonLatency     no samples (no mouse CLICKS during this capture)
+  InstrumentedLatency      NA  (no Reflex/PCL/XeLL markers in this title)
+  AnimationError           med    0.22 | avg    0.15 | p95    3.04 | p99    4.07 | max   10.01  ms   (n=18106)
+==== capture5  (app: cs2.exe, PID 9024, 18582 presented frames after cleaning) ====
+     cleaning applied: dominant app + dominant swapchain, warm-up and tail trimmed (timestamps in ms), first 2 rows dropped. Same sample as stability-report.txt.
+  DisplayLatency           med    3.77 | avg    4.29 | p95    7.22 | p99     7.5 | max    8.33  ms   (n=18582)
+  FrameTime                med    2.61 | avg    3.01 | p95    5.25 | p99    5.54 | max    6.49  ms   (n=18582)
+  GPULatency               med    0.04 | avg    0.29 | p95    1.22 | p99    1.57 | max    1.96  ms   (n=18582)
+  AllInputToPhotonLatency  no samples (no keyboard/mouse INPUT during this capture)
+  ClickToPhotonLatency     no samples (no mouse CLICKS during this capture)
+  InstrumentedLatency      NA  (no Reflex/PCL/XeLL markers in this title)
+  AnimationError           med    0.22 | avg    0.17 | p95    3.05 | p99    3.85 | max    9.33  ms   (n=18064)

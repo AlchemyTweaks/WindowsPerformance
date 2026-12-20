@@ -1,0 +1,14 @@
+NOTE on cell C3 (both off)
+
+This C3 capture is from an earlier pass in which the "disable fullscreen
+optimizations" flag did NOT engage: fullscreen-report.txt still shows
+"Hardware: Independent Flip" with no compatibility flag set. So C3 is NOT a
+clean "fullscreen optimizations off" cell.
+
+This does not affect the published verdicts, which rest on clean pairs:
+  - Fullscreen optimizations: C0 (Independent Flip) vs C1 (Legacy Flip, flag confirmed)
+  - Game Bar: C0 vs C2 (both Independent Flip)
+
+C3 is the interaction cell and is not required for the main-effect myth-checks.
+To complete a perfect 2x2, re-run C3 with the fixed scripts and confirm its
+fullscreen-report shows "Hardware: Legacy Flip".

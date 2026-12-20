@@ -1,0 +1,16 @@
+# Raw machine/user metadata: never publish
+manifest.json
+machine-state.json
+results/_backup/
+*.reg
+
+# Huge per-capture ETW / PresentMon CSVs (machine-specific, not needed for the result)
+*.etl
+capture*.presentmon.csv
+capture*.frames-normalized.csv
+capture*.latency.csv
+*.presentmon.log
+*.presentmon.err.log
+
+# OSLTT raw sample stream (the processed table is what we publish)
+*-RAW-OSLTT.csv

@@ -1,0 +1,23 @@
+ETW-GameTrace FULLSCREEN / DISPLAY MODE (read-only)
+===================================================
+
+VERDICT : FULLSCREEN via fullscreen optimizations / borderless (DWM bypassed)
+window  : covers the whole monitor 1920x1080, borderless   (read while recording)
+          1920x1080 on \\.\DISPLAY1 1920x1080 (primary); caption False, frame False, popup False, shell state 3 (3 = exclusive D3D fullscreen in front)
+
+PRESENT MODE MEASURED BY PRESENTMON (the ground truth):
+  Hardware: Independent Flip = FLIP MODEL, DWM BYPASSED (independent flip) - fullscreen optimizations / borderless; latency equal to exclusive
+
+SETTINGS IN FORCE:
+  exe                              : <Steam library>\...\cs2.exe
+  Disable fullscreen optimizations : no
+  compatibility flags HKCU / HKLM   : none / none
+  Optimizations for windowed games : not set (Windows default)
+  MPO (Dwm OverlayTestMode)        : not set (default)
+  Game Mode                        : ON
+  GameConfigStore                  : FSEBehaviorMode=0  FSEBehavior=not set (default)  HonorUserFSEBehaviorMode=0  DXGIHonorFSEWindowsCompatible=0  EFSEFeatureFlags=0  Enabled=1
+
+HOW TO READ: Hardware: Legacy Flip = true exclusive fullscreen. Hardware: Independent Flip = fullscreen
+optimizations / borderless with DWM bypassed (same latency class as exclusive). Composed: Flip / Copy = DWM
+composites every frame (usually one frame more latency). A fullscreen A/B is only valid when BOTH arms show
+the same present mode - otherwise you are comparing two display paths, not a tweak.

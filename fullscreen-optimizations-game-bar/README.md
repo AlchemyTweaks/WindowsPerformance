@@ -1,0 +1,53 @@
+# Fullscreen Optimizations & Xbox Game Bar: measured
+
+A measured myth-check for the Alchemy Tweaks channel. Two settings almost every Windows "optimization" guide tells you to change for lower latency and more FPS:
+
+- **Disable fullscreen optimizations** (a per-exe compatibility flag)
+- **Turn off the Xbox Game Bar / Game DVR**
+
+This repository holds the full protocol, the scripts, the per-cell reports, and the latency data, so the result is reproducible and auditable rather than a claim.
+
+## Verdict
+
+Measured on one machine, CS2, same practice spot every run:
+
+- **Game Bar / Game DVR off: no measurable change** in FPS, frame time, or latency.
+- **Fullscreen optimizations off: no real latency change.** The game genuinely switches to true exclusive fullscreen (PresentMon's PresentMode goes from Independent Flip to Legacy Flip), and PresentMon reports about 1.2 ms lower display latency. But a photodiode on the screen, reading the physical click-to-photon latency, shows no change: 11.96 ms versus 12.14 ms, inside the noise.
+- That ~1.2 ms "win" is a PresentMon decomposition artifact in the exclusive path: its GPU-latency column collapses to a physically impossible 0.04 ms. A fullscreen game with optimizations on already runs Independent Flip, which is in the same latency class as true exclusive.
+
+Bottom line: both are safe to leave at default for a game like this. The point is not that tweaks are fake. It is that a single software reading can be confidently wrong, and the only way to know is to measure the thing itself.
+
+## Rig and scope
+
+- One machine: AMD RX 5700 XT (driver 32.0.21045.29003), 1920x1080 at 144 Hz
+- CS2 practice, fixed spot, 5 captures per cell, 60 s each, 5 s warm-up discarded, reboot between cells, randomized cell order, protocol locked before the first capture
+- One rig, one title, one display. No generalization beyond that.
+
+## Design (2x2 factorial)
+
+| Cell | Fullscreen optimizations | Game Bar |
+|------|--------------------------|----------|
+| C0 (baseline)    | on  | on  |
+| C1 (fso_off)     | off | on  |
+| C2 (gamebar_off) | on  | off |
+| C3 (both)        | off | off |
+
+The main effects come from clean pairs: fullscreen optimizations from C0 vs C1, Game Bar from C0 vs C2.
+
+## Layout
+
+- `scripts/`: the harness: per-cell toggles, game detection, backup and restore.
+- `data/<cell>/`: per cell: the fullscreen / present-mode report, the PresentMon latency summary, the frame-time stability report, a config snapshot, and the OSLTT photodiode latency table (100 shots).
+- `analysis/FINDINGS.md`: how to read the numbers and why the software versus hardware disagreement is the whole story.
+
+## Tools
+
+- PresentMon: software present and latency timeline
+- ETW / WPR: mechanism (present mode, frame time)
+- OSLTT photodiode: physical click-to-photon latency, the arbiter
+
+## Notes on this data
+
+- Latency in the ETW summaries is a software input-to-display estimate, not photons. The physical latency verdict is the OSLTT photodiode table.
+- C3 (both off) in this snapshot was captured in an earlier pass where the fullscreen-optimizations flag did not engage (its report still shows Independent Flip). The main-effect verdicts do not depend on C3. See `data/C3_both/_NOTE.txt`.
+- Machine name, user name, and a custom power-plan name have been removed from these files. VBS / Hyper-V was running during capture, a common-mode condition across every cell.

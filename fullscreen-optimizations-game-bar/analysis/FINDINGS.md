@@ -5,7 +5,7 @@
 Two instruments watched the same change:
 
 - **PresentMon (software):** with fullscreen optimizations off, median DisplayLatency drops from 4.97 ms to 3.78 ms, about -1.2 ms. It looks like a win.
-- **OSLTT photodiode (hardware, click-to-photon):** 11.96 ms versus 12.14 ms. No change. If anything, fullscreen-optimizations-off is 0.18 ms worse, which is noise (t about 0.5).
+- **OSLTT photodiode (hardware, click-to-photon):** 11.94 ms versus 12.13 ms (average of the `Display Latency` column; the total column adds 0.013 ms of click time to both). No change. If anything, fullscreen-optimizations-off is 0.18 ms worse, which is noise (t about 0.5).
 
 They cannot both be right. The physical photodiode is the arbiter, because it only sees light leaving the panel.
 
@@ -23,7 +23,7 @@ Both cells run far above the 144 Hz display cap (frame times about 2.6 to 2.7 ms
 
 ## Statistics
 
-- OSLTT: 100 shots per cell, clean distribution from about 7 to 18 ms, mean about 12 ms. Fullscreen-optimizations on versus off difference is 0.18 ms, SE of the difference about 0.35 ms, not significant.
+- OSLTT: 100 shots per cell (99 in C2), clean distribution from about 7 to 18 ms, mean about 12 ms. Fullscreen-optimizations on versus off difference is 0.18 ms, SE of the difference about 0.35 ms, not significant.
 - ETW: 5 captures per cell, about 18,000 frames each after cleaning, medians stable to 0.01 ms across captures.
 
 ## What would change the verdict

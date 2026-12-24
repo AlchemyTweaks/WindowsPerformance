@@ -12,7 +12,7 @@ This repository holds the full protocol, the scripts, the per-cell reports, and 
 Measured on one machine, CS2, same practice spot every run:
 
 - **Game Bar / Game DVR off: no measurable change** in FPS, frame time, or latency.
-- **Fullscreen optimizations off: no real latency change.** The game genuinely switches to true exclusive fullscreen (PresentMon's PresentMode goes from Independent Flip to Legacy Flip), and PresentMon reports about 1.2 ms lower display latency. But a photodiode on the screen, reading the physical click-to-photon latency, shows no change: 11.96 ms versus 12.14 ms, inside the noise.
+- **Fullscreen optimizations off: no real latency change.** The game genuinely switches to true exclusive fullscreen (PresentMon's PresentMode goes from Independent Flip to Legacy Flip), and PresentMon reports about 1.2 ms lower display latency. But a photodiode on the screen, reading the physical click-to-photon latency, shows no change: 11.94 ms versus 12.13 ms, inside the noise.
 - That ~1.2 ms "win" is a PresentMon decomposition artifact in the exclusive path: its GPU-latency column collapses to a physically impossible 0.04 ms. A fullscreen game with optimizations on already runs Independent Flip, which is in the same latency class as true exclusive.
 
 Bottom line: both are safe to leave at default for a game like this. The point is not that tweaks are fake. It is that a single software reading can be confidently wrong, and the only way to know is to measure the thing itself.
@@ -37,7 +37,7 @@ The main effects come from clean pairs: fullscreen optimizations from C0 vs C1, 
 ## Layout
 
 - `scripts/`: the harness: per-cell toggles, game detection, backup and restore.
-- `data/<cell>/`: per cell: the fullscreen / present-mode report, the PresentMon latency summary, the frame-time stability report, a config snapshot, and the OSLTT photodiode latency table (100 shots).
+- `data/<cell>/`: per cell: the fullscreen / present-mode report, the PresentMon latency summary, the frame-time stability report, a config snapshot, and the OSLTT photodiode latency table (100 shots, 99 in C2).
 - `analysis/FINDINGS.md`: how to read the numbers and why the software versus hardware disagreement is the whole story.
 
 ## Tools

@@ -1,5 +1,7 @@
 ![Alt text](title.png)
 
+> This is my fork of [itoleck/WindowsPerformance](https://github.com/itoleck/WindowsPerformance). Everything below is the author's work. My own part is one folder: [fullscreen optimizations and Game Bar, measured in CS2](fullscreen-optimizations-game-bar).
+
 Various Windows Performance files, settings, documents and practice traces. Clone the repository and any scripts available will run using the relative paths.
 
 - [Link to public example traces for learning purposes](https://github.com/itoleck/WindowsPerformance/tree/main/ETW/Tools/WPT/Practice%20Traces) 

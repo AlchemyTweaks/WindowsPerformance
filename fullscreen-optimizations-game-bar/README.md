@@ -17,6 +17,24 @@ Measured on one machine, CS2, same practice spot every run:
 
 Bottom line: both are safe to leave at default for a game like this. The point is not that tweaks are fake. It is that a single software reading can be confidently wrong, and the only way to know is to measure the thing itself.
 
+## All the numbers
+
+| | Windows default (C0) | Fullscreen optimizations off (C1) | Game Bar off (C2) |
+|---|---:|---:|---:|
+| Average FPS | 324 | 331 | 326 |
+| 1% low FPS (from P99 frame time) | 187 | 181 | 187 |
+| Frame time, median | 2.74 ms | 2.62 ms | 2.72 ms |
+| Frame time, P99 | 5.36 ms | 5.54 ms | 5.35 ms |
+| Longest single frame | 8.0 ms | 7.4 ms | 7.7 ms |
+| Click to light (OSLTT, average) | 11.9 ms | 12.1 ms | 12.0 ms |
+| Display latency in software (PresentMon, median) | 5.0 ms | 3.8 ms | 4.9 ms |
+
+- Each number is the mean of the five captures, except the longest frame, which is the worst of all five. Click to light is about 100 clicks per setting.
+- I restarted once per setting, so I don't count gaps this small as proven, in either direction.
+- A trace was running in all three. Compare the columns, not the FPS itself.
+- The PresentMon row is the software reading that doesn't match the screen. See `analysis/FINDINGS.md`.
+- Average FPS comes from the average frame time. The 370 to 380 fps in the findings is the same data read from the median frame.
+
 ## Rig and scope
 
 - One machine: AMD RX 5700 XT (driver 32.0.21045.29003), 1920x1080 at 144 Hz

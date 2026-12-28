@@ -37,7 +37,8 @@ Bottom line: both are safe to leave at default for a game like this. The point i
 ## Rig and scope
 
 - One machine: AMD RX 5700 XT (driver 32.0.21045.29003), 1920x1080 at 144 Hz
-- CS2 practice, fixed spot, 5 captures per cell, 60 s each, 5 s warm-up discarded, reboot between cells, randomized cell order, protocol locked before the first capture
+- CS2 practice, fixed spot, 5 captures per cell, 60 s each, 5 s warm-up discarded, reboot between cells, protocol locked before the first capture
+- The cells ran in order, not randomized, and in two passes: C0 and C1 in the final one, C2 and C3 in the one before it. A small gap between settings can also come from that.
 - One rig, one title, one display. No generalization beyond that.
 
 ## Design (2x2 factorial)

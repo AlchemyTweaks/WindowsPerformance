@@ -17,7 +17,7 @@ Measured on one machine, CS2, same practice spot every run:
 
 Bottom line: both are safe to leave at default for a game like this. The point is not that tweaks are fake. It is that a single software reading can be confidently wrong, and the only way to know is to measure the thing itself.
 
-## All the numbers
+## FPS, frame times and click to light
 
 | | Windows default (C0) | Fullscreen optimizations off (C1) | Game Bar off (C2) |
 |---|---:|---:|---:|
@@ -27,12 +27,11 @@ Bottom line: both are safe to leave at default for a game like this. The point i
 | Frame time, P99 | 5.36 ms | 5.54 ms | 5.35 ms |
 | Longest single frame | 8.0 ms | 7.4 ms | 7.7 ms |
 | Click to light (OSLTT, average) | 11.9 ms | 12.1 ms | 12.0 ms |
-| Display latency in software (PresentMon, median) | 5.0 ms | 3.8 ms | 4.9 ms |
 
 - Each number is the mean of the five captures, except the longest frame, which is the worst of all five. Click to light is about 100 clicks per setting.
 - I restarted once per setting, so I don't count gaps this small as proven, in either direction.
 - A trace was running in all three. Compare the columns, not the FPS itself.
-- The PresentMon row is the software reading that doesn't match the screen. See `analysis/FINDINGS.md`.
+- The software latency reading is not in the table, because it doesn't match the screen. The verdict above and `analysis/FINDINGS.md` explain why.
 - Average FPS comes from the average frame time. The 370 to 380 fps in the findings is the same data read from the median frame.
 
 ## Rig and scope
